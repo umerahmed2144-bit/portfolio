@@ -1,0 +1,124 @@
+.nav {
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 16px var(--pad);
+  pointer-events: none;
+}
+.nav > * {
+  pointer-events: auto;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  justify-self: start;
+  transition: color 0.4s var(--ease);
+}
+.logo svg {
+  color: var(--blue);
+  transition: color 0.4s var(--ease);
+}
+
+.nav__pills {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.4s var(--ease);
+}
+.nav__pills a {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 99px;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+.nav__pills a:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.nav__pills a.is-active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.nav__cta {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgba(29, 59, 216, 0.6);
+  transition: background 0.4s var(--ease), color 0.4s var(--ease), transform 0.3s var(--ease);
+}
+.nav__cta:hover {
+  transform: translateY(-1px);
+}
+
+/* dark section */
+.nav--dark .logo {
+  color: #fff;
+}
+.nav--dark .nav__pills {
+  background: rgba(30, 32, 40, 0.75);
+  color: #e7e7ea;
+}
+.nav--dark .nav__pills a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.nav--dark .nav__pills a.is-active {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* blue section */
+.nav--blue .logo,
+.nav--blue .logo svg {
+  color: #fff;
+}
+.nav--blue .nav__pills {
+  background: rgba(12, 18, 60, 0.55);
+  color: #fff;
+}
+.nav--blue .nav__pills a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.nav--blue .nav__pills a.is-active {
+  background: #fff;
+  color: var(--ink);
+}
+.nav--blue .nav__cta {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: none;
+}
+
+@media (max-width: 720px) {
+  .nav {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+  .nav__pills {
+    display: none;
+  }
+  .nav__cta {
+    padding: 8px 13px;
+  }
+}

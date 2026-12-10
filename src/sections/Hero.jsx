@@ -1,119 +1,137 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { contact, hero, person } from "../content";
-import RevealText from "../components/RevealText";
-import Reveal from "../components/Reveal";
-import LiquidImage from "../components/LiquidImage";
-import TodoLink from "../components/TodoLink";
-import useMounted from "../hooks/useMounted";
-import { prefersReducedMotion, REVEAL_DELAY } from "../hooks/motion";
+import { useMemo, useRef } from "react";
+import { hero, work } from "../content";
+import { clamp, lerp, range, reducedMotion, smooth, useFrame } from "../hooks/ticker";
 import "./Hero.css";
 
-const HeroCanvas = lazy(() => import("../components/HeroCanvas"));
+// Ribbon shapes as cubic Bézier control points [x, y, z].
+// x is in viewport widths, y in viewport heights, z in "S" units (card scale).
+const K = [
+  // 0 · rest: arc rising from bottom-left through the headline
+  [[-0.34, 0.72, 0.25], [-0.2, 0.12, 0.05], [0.02, 0.02, -0.25], [0.42, -0.04, -1.3]],
+  // 1 · sweeping across the middle
+  [[-0.38, 0.66, 0.2], [-0.16, 0.02, 0.05], [0.24, 0.0, 0.0], [0.78, -0.34, -0.3]],
+  // 2 · close-up, cards pass right in front of the camera
+  [[-1.2, 0.08, 0.4], [-0.38, -0.01, 0.62], [0.38, -0.01, 0.62], [1.2, 0.05, 0.4]],
+  // 3 · retreats into a diagonal band over the top
+  [[-0.72, -0.06, 0.0], [-0.3, -0.22, 0.0], [0.2, -0.36, 0.0], [0.72, -0.5, -0.2]],
+  // 4 · band drifts up and away as the headline leaves
+  [[-0.3, -0.24, -0.25], [0.0, -0.32, -0.2], [0.32, -0.44, -0.2], [0.78, -0.58, -0.35]],
+];
+const STOPS = [0, 0.14, 0.36, 0.6, 1];
+
+function shapeAt(p) {
+  let i = 0;
+  while (i < STOPS.length - 2 && p > STOPS[i + 1]) i++;
+  const t = smooth(range(p, STOPS[i], STOPS[i + 1]));
+  return K[i].map((pt, j) => pt.map((v, k) => lerp(v, K[i + 1][j][k], t)));
+}
+
+function bez(c, u) {
+  const v = 1 - u;
+  const a = v * v * v, b = 3 * v * v * u, cc = 3 * v * u * u, d = u * u * u;
+  const da = -3 * v * v, db = 3 * v * v - 6 * u * v, dc = 6 * u * v - 3 * u * u, dd = 3 * u * u;
+  const pos = [0, 1, 2].map((k) => a * c[0][k] + b * c[1][k] + cc * c[2][k] + d * c[3][k]);
+  const tan = [0, 1, 2].map((k) => da * c[0][k] + db * c[1][k] + dc * c[2][k] + dd * c[3][k]);
+  return [pos, tan];
+}
 
 export default function Hero() {
-  const ready = useMounted();
-  const ref = useRef(null);
-  const [onScreen, setOnScreen] = useState(true);
-  const [compact] = useState(() => typeof window !== "undefined" && window.innerWidth <= 768);
-  const reduced = prefersReducedMotion();
+  const root = useRef(null);
+  const cards = useRef([]);
+  const l1 = useRef(null);
+  const l2 = useRef(null);
+  const sub = useRef(null);
+  const cue = useRef(null);
+  const stage = useRef(null);
+  const flow = useRef(0);
+  const lastP = useRef(0);
+  const still = reducedMotion();
 
-  // Stop rendering the 3D scene once the hero has scrolled away.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { threshold: 0 });
-    io.observe(el);
-    return () => io.disconnect();
+  const items = useMemo(() => {
+    const extra = work.flatMap((w) => (w.gallery || []).map((g) => ({ id: `${w.id}-g-${g}`, img: g, name: w.name })));
+    return [...work, ...extra.slice(0, 1)];
   }, []);
 
-  const D = REVEAL_DELAY;
-  const [hasPortrait, setHasPortrait] = useState(false);
+  useFrame(root, (t, dt, p) => {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const S = Math.min(W, H * 1.7);
+    const cw = Math.max(96, S * 0.118);
+    const ch = cw * 0.625;
+    const persp = S * 0.95;
+    stage.current.style.perspective = `${persp}px`;
 
-  // Only reserve space for the portrait once the image has actually loaded.
-  useEffect(() => {
-    if (!person.portrait) return;
-    const img = new Image();
-    img.onload = () => setHasPortrait(true);
-    img.src = person.portrait;
-  }, []);
+    const dp = p - lastP.current;
+    lastP.current = p;
+    if (!still) flow.current += dt * 0.018 + dp * 0.55;
+
+    const shape = shapeAt(p);
+    const n = items.length;
+    cards.current.forEach((el, i) => {
+      if (!el) return;
+      let u = (i / n + flow.current) % 1;
+      if (u < 0) u += 1;
+      const [pos, tan] = bez(shape, u);
+      const x = pos[0] * W;
+      const y = pos[1] * H;
+      const z = pos[2] * S;
+      const tx = tan[0] * W, ty = tan[1] * H, tz = tan[2] * S;
+      const yaw = Math.atan2(-tz, tx);
+      const roll = Math.atan2(ty, Math.hypot(tx, tz));
+      const edge = Math.min(u, 1 - u);
+      const o = clamp(edge / 0.06);
+      el.style.width = `${cw}px`;
+      el.style.height = `${ch}px`;
+      el.style.opacity = o;
+      el.style.zIndex = String(1000 + Math.round(z));
+      el.style.transform = `translate3d(${x - cw / 2}px, ${y - ch / 2}px, ${z}px) rotateY(${yaw}rad) rotateZ(${roll}rad)`;
+    });
+
+    // headline: drifts slightly, then streaks apart with motion blur
+    const out = smooth(range(p, 0.66, 0.95));
+    const blur = Math.sin(out * Math.PI) * 18 + out * 6;
+    l1.current.style.transform = `translate3d(${out * W * 0.45}px, ${-p * 10}px, 0)`;
+    l1.current.style.filter = blur > 0.2 ? `blur(${blur}px)` : "none";
+    l1.current.style.opacity = 1 - range(out, 0.6, 1);
+    l2.current.style.transform = `translate3d(${-out * W * 0.45}px, ${p * 10}px, 0)`;
+    l2.current.style.filter = blur > 0.2 ? `blur(${blur}px)` : "none";
+    l2.current.style.opacity = 1 - range(out, 0.6, 1);
+    sub.current.style.opacity = 1 - range(p, 0.86, 1);
+    cue.current.style.opacity = 1 - range(p, 0.02, 0.1);
+  });
 
   return (
-    <section id="top" className={`hero${hasPortrait ? " has-portrait" : ""}`} ref={ref}>
-      <div className="hero-canvas" aria-hidden="true">
-        <Suspense fallback={null}>
-          <HeroCanvas active={onScreen} still={reduced} compact={compact} />
-        </Suspense>
-      </div>
-
-      <div className="hero-top">
-        <RevealText
-          as="h2"
-          className="display hero-roles"
-          lines={hero.roles}
-          mode="lines"
-          trigger={ready}
-          delay={D + 200}
-          stagger={80}
-          duration={760}
-        />
-
-        <div className="hero-copy">
-          <Reveal as="p" className="hero-headline" trigger={ready} delay={D + 400} y={16} duration={520}>
-            {hero.headline}
-          </Reveal>
-          <Reveal as="p" className="hero-sub" trigger={ready} delay={D + 500} y={16} duration={520}>
-            {hero.sub}
-          </Reveal>
-          <Reveal className="hero-ctas" trigger={ready} delay={D + 620} y={16} duration={520}>
-            <a href={hero.primaryCta.href} className="btn btn-primary">
-              {hero.primaryCta.label}
-              <span className="arrow" aria-hidden="true">↗</span>
-            </a>
-            <TodoLink href={contact.cv} className="btn btn-ghost" download pendingLabel="CV coming soon">
-              {hero.secondaryCta.label}
-              <span className="arrow" aria-hidden="true">↓</span>
-            </TodoLink>
-          </Reveal>
-        </div>
-      </div>
-
-      <div className="hero-spacer" />
-
-      <div className="hero-stage">
-        <h1 className="hero-name display">
-          <span className="sr-only">{person.name}</span>
-          <RevealText
-            className="hero-name-lines"
-            lines={[person.first, person.last]}
-            mode="letters"
-            trigger={ready}
-            delay={D}
-            stagger={52}
-            lineDelay={240}
-            duration={900}
-            unitClassName="hero-letter"
-          />
+    <section id="top" className="hero pin" ref={root} data-theme="light">
+      <div className="stick">
+        <h1 className="hero__title serif">
+          <span className="hero__l1" ref={l1}>
+            {hero.line1[0]} <i>{hero.line1[1]}</i>
+          </span>
+          <span className="hero__sub" ref={sub}>
+            {hero.sub[0]}
+            <br />
+            {hero.sub[1]}
+          </span>
+          <span className="hero__l2" ref={l2}>
+            {hero.line2}
+          </span>
         </h1>
 
-        <div className="hero-portrait">
-          <LiquidImage
-            src={person.portrait}
-            alt={`Portrait of ${person.name}`}
-            bare
-            distort={false}
-            fit="contain"
-            position="center bottom"
-            eager
-            className="hero-portrait-img"
-          />
+        <div className="hero__stage" ref={stage} aria-hidden="true">
+          <div className="hero__origin">
+            {items.map((w, i) => (
+              <div className="card" key={w.id} ref={(el) => (cards.current[i] = el)}>
+                <img src={w.img} alt="" loading={i < 12 ? "eager" : "lazy"} decoding="async" />
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="hero-fade" aria-hidden="true" />
-      </div>
 
-      <Reveal className="hero-cue" trigger={ready} delay={D + 900} y={0} duration={600}>
-        <span className="hero-cue-rule" aria-hidden="true" />
-        {hero.scrollCue}
-      </Reveal>
+        <div className="hero__cue" ref={cue}>
+          <span className="mono caps">{hero.scrollCue}</span>
+          <span className="hero__mouse" />
+        </div>
+      </div>
     </section>
   );
 }

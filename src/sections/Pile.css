@@ -1,0 +1,137 @@
+.pile {
+  height: 420vh;
+  background: var(--paper);
+}
+
+.pile__meta {
+  position: absolute;
+  z-index: 5;
+  left: var(--pad);
+  top: 78px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--ink-2);
+  font-size: 10px;
+}
+.pile__label {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 78px;
+  transform: translateX(-50%);
+  color: var(--ink-2);
+  font-size: 10px;
+}
+
+.pile__title {
+  position: absolute;
+  z-index: 3000;
+  left: var(--pad);
+  top: 22vh;
+  width: max-content;
+  font-size: clamp(40px, 4.1vw, 72px);
+  line-height: 1.02;
+  pointer-events: none;
+}
+.pile__title span {
+  color: rgba(19, 19, 19, 0.28);
+  transition: color 0.2s linear;
+}
+.pile__title .hl {
+  background-image: linear-gradient(var(--blue-soft), var(--blue-soft));
+  background-repeat: no-repeat;
+  background-position: 0 60%;
+  background-size: 0% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.pile__title .it {
+  font-style: italic;
+}
+
+.pile__deck {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+.pile__card {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 30px 40px -24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+}
+.pile__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -22px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  text-align: left;
+}
+.pile__cap em {
+  font-style: normal;
+  color: var(--ink-2);
+}
+.pile__card.is-pulled {
+  overflow: visible;
+}
+.pile__card.is-pulled img {
+  border-radius: 6px;
+}
+.pile__card.is-pulled .pile__cap {
+  opacity: 1;
+}
+
+.pile__cats {
+  position: absolute;
+  z-index: 3000;
+  right: var(--pad);
+  top: 40vh;
+  list-style: none;
+  text-align: right;
+  font-size: 10.5px;
+  line-height: 1;
+}
+.pile__cats button {
+  padding: 3px 0;
+  color: var(--ink-3);
+  transition: color 0.3s var(--ease);
+}
+.pile__cats button:hover,
+.pile__cats button.is-on {
+  color: var(--ink);
+}
+.pile__cats sup {
+  font-size: 7px;
+  margin-left: 2px;
+  vertical-align: 5px;
+}
+
+@media (max-width: 760px) {
+  .pile__title {
+    top: 15vh;
+    width: auto;
+    right: var(--pad);
+    font-size: 40px;
+  }
+  .pile__label {
+    display: none;
+  }
+  .pile__cats {
+    top: auto;
+    bottom: 20px;
+    left: var(--pad);
+    right: var(--pad);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    text-align: left;
+  }
+}

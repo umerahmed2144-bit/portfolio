@@ -1,55 +1,41 @@
-import { useEffect, useState } from "react";
-import Preloader from "./components/Preloader";
-import SiteNav from "./components/SiteNav";
-import Marquee from "./components/Marquee";
+import { useCallback, useEffect, useState } from "react";
+import Nav from "./components/Nav";
+import Modal from "./components/Modal";
 import Hero from "./sections/Hero";
-import Showreel from "./sections/Showreel";
-import { showreel } from "./content";
-import FeaturedProducts from "./sections/FeaturedProducts";
-import ClientWork from "./sections/ClientWork";
-import Experiments from "./sections/Experiments";
-import Services from "./sections/Services";
-import About from "./sections/About";
+import Pile from "./sections/Pile";
+import Brief from "./sections/Brief";
+import Speed from "./sections/Speed";
+import Work from "./sections/Work";
+import Pocket from "./sections/Pocket";
 import Contact from "./sections/Contact";
-import { getLenis, useLenis } from "./hooks/lenis";
-import useAdaptiveGrid from "./hooks/useAdaptiveGrid";
-import { prefersReducedMotion } from "./hooks/motion";
+import { useLenis } from "./hooks/lenis";
+import { reducedMotion } from "./hooks/ticker";
 
 export default function App() {
-  const reduced = prefersReducedMotion();
-  const [loading, setLoading] = useState(!reduced);
+  const [open, setOpen] = useState(null);
+  useLenis({ enabled: !reducedMotion() });
 
-  useAdaptiveGrid();
-  useLenis({ enabled: !reduced });
-
-  // Scroll stays locked while the preloader runs.
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    const lenis = getLenis();
-    if (loading) {
-      lenis?.stop();
-      document.documentElement.style.overflow = "hidden";
-    } else {
-      lenis?.start();
-      document.documentElement.style.overflow = "";
-    }
-  }, [loading]);
+  }, []);
+
+  const close = useCallback(() => setOpen(null), []);
 
   return (
     <>
-      {loading && <Preloader onDone={() => setLoading(false)} />}
-      <SiteNav />
+      <Nav />
       <main>
         <Hero />
-        {showreel.enabled && <Showreel />}
-        <Marquee />
-        <FeaturedProducts />
-        <ClientWork />
-        <Experiments />
-        <Services />
-        <About />
+        <Pile onOpen={setOpen} />
+        <Brief />
+        <Speed />
+        <div className="blue-world">
+          <Work onOpen={setOpen} />
+          <Pocket />
+          <Contact />
+        </div>
       </main>
-      <Contact />
+      <Modal id={open} onClose={close} />
     </>
   );
 }

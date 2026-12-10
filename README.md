@@ -1,48 +1,38 @@
 # Umer Ahmed: portfolio
 
-A one-page portfolio built with Vite + React. Dark theme, electric violet and cyan accents, a Three.js hero, Lenis smooth scroll, and spring-style text reveals.
+A one-page portfolio built with Vite + React, styled after an editorial
+"pile of ideas" layout: a 3D card ribbon hero, an index deck with a live
+category filter, a curved project ribbon with a WhatsApp prompt bar, a dark
+card tunnel, a blue Selected work grid with preview modal, a phone section
+and a contact form. All 3D is CSS transforms driven by one rAF loop; Lenis
+handles smooth scroll.
 
 ```bash
 npm install
 npm run dev      # local dev server
 npm run build    # production build → dist/
-npm run preview  # serve the build locally
 ```
 
-It deploys to Vercel as a static site with no config needed: the framework preset is **Vite** and the output folder is `dist`.
+Deploys to Vercel as a static Vite site (output folder `dist`).
 
 ## Editing content
 
-All copy lives in **`src/content.js`**. Section order is set in `src/App.jsx`.
+Everything lives in **`src/content.js`**. Add a project to `work` and it
+appears in every section (ribbon, index deck, tunnel, grid, phone rows).
+Each project needs an image at `public/img/work/<id>.jpg` (16:10, ~960×600).
+Projects with a `url` get a "Visit live" button; projects with a `video`
+play it in the modal.
 
-## Placeholders to fill in
-
-Anything still missing is a string starting with `TODO_` in `src/content.js`. To list them all:
-
-```bash
-grep -n TODO_ src/content.js
-```
-
-| Key | What to put there |
-| --- | --- |
-| `TODO_KAHWA_URL`, `TODO_KAHWA_SCREENSHOT_1` | kahwa. is hidden for now (`hidden: true` on its entry). Add its link and a screenshot (e.g. `/img/kahwa-1.jpg`), then delete the `hidden` line to show it. |
-| `TODO_CLIENT_CARTEBLANCHE_IMAGE`, `TODO_CLIENT_UKIYO_IMAGE`, `TODO_CLIENT_RIZQ_IMAGE` | Optional client or brand images (4:5 crop). Until one is set, that client shows without an image. |
-
-Product status badges come from `status` / `tone` on each product.
-
-`SHOW_TODOS` (top of `content.js`) is `false` for the live site. Set it to `true` while editing to see each placeholder's TODO key on the page.
-
-The hero portrait is `public/img/portrait.webp`, a transparent cutout. To change it, replace that file with another background-removed, chest-up image.
+`status` drives the label in the modal: Live · Open · In build · Concept · Done.
 
 ## Structure
 
 ```
-src/content.js        all copy + placeholders
-src/styles/global.css tokens (colours, type scale), adaptive rem grid, reveal primitives
-src/hooks/            Lenis, in-view, adaptive grid, motion helpers
-src/components/       Preloader, SiteNav, Marquee, HeroCanvas (r3f), LiquidImage,
-                      Reveal / RevealText, TodoLink, Eyebrow
-src/sections/         Hero, FeaturedProducts, ClientWork, Experiments, Services, About, Contact
+src/content.js          all copy + the project index
+src/hooks/ticker.js     shared rAF loop, pinned-section progress helpers
+src/hooks/lenis.js      smooth scroll + anchor links
+src/components/         Nav, Modal
+src/sections/           Hero, Pile, Brief, Speed, Work, Pocket, Contact
 ```
 
-Motion respects `prefers-reduced-motion`. When it's on, the preloader, marquee and reveals are skipped and the 3D scene stays still.
+Motion respects `prefers-reduced-motion`.

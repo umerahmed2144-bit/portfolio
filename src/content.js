@@ -1,415 +1,380 @@
-// All site copy lives here. Anything still missing is a string starting with
-// "TODO_" — run `grep -rn TODO_ src/content.js` to list what's left to fill in.
-// Replace a TODO with the real value (a URL, an image path like
-// "/img/fulfilliq-1.webp", an email address...) and the site picks it up.
-
-// While true, placeholders show their TODO key on the page so they're easy to
-// spot. Flip to false before launch to show a neutral "coming soon" instead.
-export const SHOW_TODOS = false;
-
-export const isTodo = (value) => !value || String(value).startsWith("TODO_");
+// All site copy and the project index live here.
+// Add a project to `work` and it shows up everywhere: the hero ribbon, the
+// index deck, the tunnel, the Selected work grid and the phone section.
 
 export const person = {
   name: "Umer Ahmed",
-  first: "Umer",
-  last: "Ahmed",
-  monogram: "UA",
-  // Drop a background-removed, chest-up cutout at public/img/portrait.webp
-  // (TODO_PORTRAIT). Until that file exists the slot stays hidden.
-  portrait: "/img/portrait.webp",
+  brand: "umer",
+  city: "Lahore, PK",
+  timeZone: "Asia/Karachi",
 };
 
 export const contact = {
   email: "umerahmed2144@gmail.com",
-  // Digits only, with country code, e.g. "923001234567"
   whatsapp: "923097889937",
   linkedin: "https://www.linkedin.com/in/umer-ahmed-0a8a87373",
-  // e.g. "/cv/umer-ahmed-cv.pdf" once the PDF is in public/cv/
   cv: "/cv/umer-ahmed-cv.pdf",
 };
 
 export const nav = [
-  { label: "Reel", href: "#reel", needs: "showreel" },
+  { label: "Index", href: "#index" },
+  { label: "Process", href: "#process" },
   { label: "Work", href: "#work" },
-  { label: "Clients", href: "#clients" },
-  { label: "Lab", href: "#lab" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const hero = {
-  roles: ["Marketer", "Builder", "AI-first", "Shipper"],
-  headline: "I build AI-powered SaaS products end to end, from idea to deployed.",
-  sub: "Marketing brain, builder's hands. I find the business problem, design the product, and ship it with Claude Code, React and Supabase.",
-  primaryCta: { label: "Hire me for a build", href: "#contact" },
-  secondaryCta: { label: "Download CV" },
+  line1: ["I build", "products"],
+  line2: "people remember.",
+  sub: ["Marketer & AI builder in Lahore.", "Strategy, design and code, shipped in days."],
   scrollCue: "Scroll to explore",
 };
 
-export const showreel = {
-  // Set to false to hide the section and its nav link.
-  enabled: true,
-  eyebrow: "Showreel ’26",
-  heading: ["21 seconds", "of motion."],
-  caption: "Built in code with Remotion, React and Three.js, cut to the beat of the track.",
-  // Rendered from video/ (composition "Showreel16x9").
-  webm: "/reel/showreel.webm",
-  mp4: "/reel/showreel.mp4",
-  mp4Small: "/reel/showreel-720.mp4",
-  poster: "/reel/poster.jpg",
-  credit: "Music: “Kenji” by Ooyy (Epidemic Sound)",
+export const pile = {
+  // "\n" starts a new line; hl = highlighted, i = italic
+  words: [
+    { t: "Every project" },
+    { t: "\n" },
+    { t: "starts as " },
+    { t: "a pile of", hl: true },
+    { t: "\n" },
+    { t: "ideas", hl: true },
+    { t: ". I pull out" },
+    { t: "\n" },
+    { t: "the one that", hl: true, i: true },
+    { t: "\n" },
+    { t: "ships", hl: true, i: true },
+    { t: "." },
+  ],
+  indexLabel: "umer : index",
 };
 
-export const marquee = [
-  "Find The Problem",
-  "Write The Spec",
-  "Build With Claude Code",
-  "Control The Economics",
-  "Ship And Share",
+export const brief = {
+  heading: ["Built for the problem.", ["Tuned", " for the user."]],
+  body: "You bring the problem. I bring the spec, the design and the code, and keep shipping until it lands exactly where your users click.",
+  prompts: [
+    "An inventory tracker for my factory…",
+    "A WhatsApp bot that answers my leads…",
+    "A launch video for my startup…",
+    "An AI tool that reads my documents…",
+    "A landing page that actually converts…",
+  ],
+  hint: "Enter ↵ to send it to me on WhatsApp",
+};
+
+export const speed = {
+  // Words with `accent` are drawn in blue.
+  text: [
+    ["Speed", true], ["is", false], ["a", false], ["feature.", false],
+    ["Most", false], ["products", false], ["take", false], ["months.", false],
+    ["Mine", false], ["go", false], ["live", false], ["in", false], ["days", true], ["—", false],
+    ["research,", false], ["spec,", false], ["design", false], ["and", false], ["code", false],
+    ["moving", false], ["in", false], ["one", false], ["direction:", false],
+    ["toward", false], ["your", false], ["user.", false],
+  ],
+};
+
+export const workIntro = {
+  heading: ["Selected work,", "2024—2026"],
+  more: "See all work",
+  less: "Show less",
+};
+
+export const pocket = {
+  heading: ["Every product,", "in your pocket."],
+  caption:
+    "Designed mobile-first and tested on real phones, so every product reads, scrolls and converts on the screen people actually hold.",
+  screen: "/img/phone/nurtureai-mobile.jpg",
+  screenAlt: "NurtureAI landing page on a phone",
+};
+
+export const contactIntro = {
+  heading: ["Let's build", "yours."],
+  intro:
+    "I'm Umer, a final-year BBA Marketing student at Lahore School of Economics who builds with AI every day. Send the problem and I'll reply with how I'd build it.",
+  fields: { name: "Name", email: "Email", brief: "What are we building?" },
+  submit: "Send brief",
+  signoff: "Designed & built with Claude Code.",
+};
+
+// Category order for the index list. "All" is added automatically.
+export const categories = [
+  "AI products",
+  "B2B SaaS",
+  "Startups",
+  "Automation",
+  "Motion & video",
+  "Brand & content",
+  "Research",
+  "Community",
 ];
 
-export const productsIntro = {
-  eyebrow: "Featured Products",
-  heading: ["Problems solved,", "products shipped."],
-};
-
-export const products = [
+// status: "Live" | "Open" | "In build" | "Concept" | "Done"
+export const work = [
   {
     id: "fulfilliq",
-    featured: true,
     name: "FulfillIQ",
-    tagline: "“Can I deliver this order on time?”",
-    audience: "Small manufacturers · B2B",
+    cat: "B2B SaaS",
+    year: "2026",
     status: "Live",
-    tone: "live",
+    img: "/img/work/fulfilliq-1.jpg",
+    gallery: ["/img/work/fulfilliq-2.jpg", "/img/work/fulfilliq-3.jpg"],
+    line: "Can I deliver this order on time?",
+    body: "An order-promising engine for small manufacturers. Enter a product, quantity and delivery date; FulfillIQ explodes the bill of materials against stock and supplier lead times and returns a verdict: feasible, at risk, or infeasible. Full spec first, then built with Claude Code.",
     stack: ["React", "Tailwind", "Supabase", "Vercel", "Claude Code"],
-    blocks: [
-      {
-        title: "Problem",
-        body: "Small manufacturers accept orders on gut feel. Inventory tools show what's in stock, not whether a specific order can actually ship by its date.",
-      },
-      {
-        title: "What I built",
-        body: "An order-promising engine. Enter a product, quantity and delivery date; FulfillIQ explodes the bill of materials against current stock and supplier lead times, then returns a clear verdict: feasible, at risk, or infeasible.",
-      },
-      {
-        title: "Why it matters",
-        body: "It answers a planning question that usually lives inside expensive ERP systems, in a tool a small factory can actually use. I wrote the full spec first (data model, screens, BOM logic, design tokens, seed data), then built it with Claude Code.",
-      },
-    ],
     url: "https://fulfilliq-three.vercel.app",
-    images: [
-      "/img/fulfilliq-1.jpg",
-      "/img/fulfilliq-2.jpg",
-      "/img/fulfilliq-3.jpg",
-    ],
   },
   {
     id: "nurtureai",
-    // Shown as a full case study (like FulfillIQ) with a development journey.
-    featured: true,
     name: "NurtureAI",
-    tagline: "Understand how your child learns — not just their grades.",
-    audience: "Pakistani parents & schools · Ages 4–12",
-    status: "Live demo",
-    tone: "live",
+    cat: "AI products",
+    year: "2026",
+    status: "Live",
+    img: "/img/work/nurtureai-1.jpg",
+    gallery: ["/img/work/nurtureai-2.jpg"],
+    line: "Understand how your child learns, not just their grades.",
+    body: "An AI child-development companion for Pakistani parents of 4 to 12 year olds. Tiny check-ins become interest-matched activities, weekly reports and referrals only when patterns hold. English, Urdu and Roman Urdu. Never diagnoses. Backed by a full business proposal.",
     stack: ["React", "Vite", "Claude Code", "Vercel"],
-    blocks: [
-      {
-        title: "Problem",
-        body: "Report cards show grades, not how a child is learning. Reading, attention, habits and wellbeing are scattered across school reports, tutors, Google searches and WhatsApp advice — and most parenting apps are Western templates, translated badly.",
-      },
-      {
-        title: "What I built",
-        body: "Parents build a profile in under five minutes and log tiny check-ins (reading, focus, sleep, screen time, mood). NurtureAI turns the patterns into interest-matched activities with a plain-language reason, a weekly report, and support when it's needed. Two children never get the same worksheet.",
-      },
-      {
-        title: "Business model",
-        body: "Three revenue streams in one ecosystem: freemium for parents (PKR 1,000–2,000 / month, priced below a single tuition session), school licences (PKR 1,500–3,000 per student per year) and commission on professional bookings. Pricing is illustrative, to be validated through customer interviews.",
-      },
-      {
-        title: "Safety by design",
-        body: "Support and visibility, never diagnosis. It only suggests a psychologist, speech therapist or OT after weeks of consistent signals, with parental consent, minimal data and encrypted storage.",
-      },
-    ],
-    journey: [
-      {
-        label: "Research",
-        title: "Start from the parent's problem",
-        body: "Mapped where Pakistani parents actually look for answers (report cards, tutors, Google, WhatsApp) and why none of them show the whole child.",
-      },
-      {
-        label: "Proposal",
-        title: "Business case before code",
-        body: "Wrote a full business proposal: 7Ps marketing mix, MVP scope, customer validation plan, three revenue streams and an expansion roadmap.",
-      },
-      {
-        label: "Principles",
-        title: "Set the guardrails",
-        body: "Decided early what it would never do: diagnose. Referrals only after sustained patterns; privacy and parental consent first.",
-      },
-      {
-        label: "Prototype",
-        title: "Build a demo you can hold",
-        body: "Built a React/Vite landing page and phone-frame prototype with Claude Code: dashboard, activities, weekly report, referral directory, a guided “Sara” story, and EN / Urdu / Roman Urdu. Fully offline, with no real child data.",
-      },
-      {
-        label: "Sep 2026",
-        title: "Ship and ask for feedback",
-        body: "Deployed on Vercel, then added an in-site feedback page the same day to recruit parents and child psychologists to review the demo.",
-      },
-      {
-        label: "Next",
-        title: "Validate with real families",
-        body: "Customer interviews to test the pricing and the check-in habit, before building the real backend.",
-      },
-    ],
     url: "https://nurture-ai-kappa.vercel.app",
-    images: ["/img/nurtureai-1.jpg", "/img/nurtureai-2.jpg"],
+  },
+  {
+    id: "exportraasta",
+    name: "ExportRaasta",
+    cat: "Startups",
+    year: "2026",
+    status: "In build",
+    img: "/img/work/exportraasta.jpg",
+    line: "Google Maps for exporting.",
+    body: "Helps small Pakistani factories, like Sialkot makers, find where in the world to sell: best countries, prices, shipping cost and paperwork, from English or Urdu input to one simple report. A real business I'm building, first pitched in Entrepreneurship & SME Management.",
+    stack: ["Market research", "AI", "Product strategy"],
+  },
+  {
+    id: "showreel",
+    name: "Showreel ’26",
+    cat: "Motion & video",
+    year: "2026",
+    status: "Done",
+    img: "/img/work/showreel.jpg",
+    video: { webm: "/reel/showreel.webm", mp4: "/reel/showreel.mp4", poster: "/reel/poster.jpg" },
+    line: "21 seconds of motion, cut to the beat.",
+    body: "Built entirely in code with Remotion, React and Three.js and timed to the track's accents. Music: “Kenji” by Ooyy (Epidemic Sound).",
+    stack: ["Remotion", "React", "Three.js"],
   },
   {
     id: "studyforge",
     name: "StudyForge",
-    tagline: "From messy notes to a day-by-day study plan.",
-    audience: "Students · B2C",
+    cat: "AI products",
+    year: "2026",
     status: "Live",
-    tone: "live",
+    img: "/img/work/studyforge-1.jpg",
+    line: "From messy notes to a day-by-day study plan.",
+    body: "Upload PDFs or photos of handwritten notes and pick an exam date. The Claude API finds the key topics, weights them by how often they appear and builds a prioritised plan you can download. No sign-up, and a daily cap keeps API costs in check.",
     stack: ["React", "Tailwind", "Claude API", "Vercel"],
-    blocks: [
-      {
-        title: "Problem",
-        body: "The week before an exam, students sit on piles of notes, quizzes and assignments with no idea what to prioritise.",
-      },
-      {
-        title: "What I built",
-        body: "Upload PDFs or photos of handwritten notes and pick an exam date. The Claude API finds the key topics, weights them by how often they show up in quizzes and assignments, and builds a prioritised day-by-day plan — downloadable as a PDF.",
-      },
-      {
-        title: "Product decisions",
-        body: "No sign-up, so zero friction. Three generations per visitor per day keep API costs in check, and a “Built by Umer Ahmed” banner turns every shared plan into marketing.",
-      },
-    ],
     url: "https://studyforge-flax.vercel.app",
-    images: ["/img/studyforge-1.jpg"],
+  },
+  {
+    id: "launch",
+    name: "Launch videos",
+    cat: "Motion & video",
+    year: "2026",
+    status: "Open",
+    img: "/img/work/launch.jpg",
+    line: "Motion launch videos for startups.",
+    body: "A service I run: product launch and motion videos for startup founders, pitched with a theme board and a draft cut so they can see it before they pay.",
+    stack: ["Motion design", "Remotion", "Outreach"],
   },
   {
     id: "restockiq",
     name: "RestockIQ",
-    tagline: "Restock alerts based on real consumption.",
-    audience: "Small manufacturers · B2B",
-    status: "Deployed",
-    tone: "live",
-    stack: ["React", "Tailwind", "Supabase", "Vercel", "Claude Code"],
-    blocks: [
-      {
-        title: "Problem",
-        body: "Production businesses run out of raw materials mid-run because nobody tracks what actually leaves the warehouse. I saw it first-hand at a production-based fashion brand.",
-      },
-      {
-        title: "What I built",
-        body: "A raw material tracker where production staff log every withdrawal. Stock updates instantly, each material is colour-coded red, yellow or green, and days-until-stockout is estimated from rolling average consumption.",
-      },
-    ],
+    cat: "B2B SaaS",
+    year: "2026",
+    status: "Live",
+    img: "/img/work/restockiq-1.jpg",
+    line: "Restock alerts based on real consumption.",
+    body: "A raw-material tracker for production businesses. Staff log every withdrawal, stock updates instantly, materials go red, yellow or green, and days-until-stockout comes from rolling average consumption. Born from what I saw at a production-based fashion brand.",
+    stack: ["React", "Tailwind", "Supabase", "Vercel"],
     url: "https://restockiq-sable.vercel.app",
-    images: ["/img/restockiq-1.jpg"],
   },
-  {
-    id: "kahwa",
-    // Hidden until it has a live link and a screenshot. Delete this line to show it.
-    hidden: true,
-    name: "kahwa.",
-    tagline: "A cafe finder that feels like a concierge.",
-    audience: "Coffee lovers in Lahore & Karachi",
-    status: "Status TBC",
-    tone: "tbc",
-    stack: ["Web app", "AI concierge"],
-    blocks: [
-      {
-        title: "Problem",
-        body: "Cafe directories all look the same: endless lists and star ratings that never answer “where should I go right now?”",
-      },
-      {
-        title: "What I built",
-        body: "A mood-first experience. Three or four taps capture your vibe, company and priority, then an AI concierge reveals one recommendation, conversationally, instead of a list.",
-      },
-      {
-        title: "Why it's here",
-        body: "Product and UX range beyond B2B dashboards: a consumer experience designed to feel unlike any other app.",
-      },
-    ],
-    url: "TODO_KAHWA_URL",
-    images: ["TODO_KAHWA_SCREENSHOT_1"],
-  },
-];
-
-// Products actually shown on the site.
-export const visibleProducts = products.filter((p) => !p.hidden);
-
-export const clientsIntro = {
-  eyebrow: "Client Work",
-  heading: ["Where the problems", "come from."],
-};
-
-export const clients = [
-  {
-    name: "Carte Blanche",
-    org: "Carte Blanche By Nabeel Ahmed",
-    role: "Social Media Manager",
-    summary:
-      "Ran social for a production-based fashion brand. Watching raw materials run out mid-production is where RestockIQ and FulfillIQ started.",
-    tags: ["Social media", "Content", "Ops insight"],
-    related: ["restockiq", "fulfilliq"],
-    image: "TODO_CLIENT_CARTEBLANCHE_IMAGE",
-  },
-  {
-    name: "Ukiyo Pakistan",
-    org: "Ukiyo Pakistan",
-    role: "Content Strategy & Instagram Analysis",
-    summary:
-      "Content strategy and Instagram performance analysis for a Japanese-inspired streetwear brand: reading what the numbers say, then deciding what to post next.",
-    tags: ["Content strategy", "Instagram analytics"],
-    related: [],
-    image: "TODO_CLIENT_UKIYO_IMAGE",
-  },
-  {
-    name: "Rizq LSE",
-    org: "Rizq LSE",
-    role: "Director of Fundraising",
-    summary:
-      "Led fundraising for Rizq LSE and raised 550K+ PKR. The same pitch-and-persuade muscle now goes into positioning every product I ship.",
-    tags: ["Fundraising", "Leadership"],
-    related: [],
-    image: "TODO_CLIENT_RIZQ_IMAGE",
-  },
-];
-
-export const experimentsIntro = {
-  eyebrow: "Experiments",
-  heading: ["The lab."],
-  note: "Side projects, each proving a different skill.",
-};
-
-export const experiments = [
   {
     id: "jarvis",
     name: "JARVIS",
-    what: "A working voice AI assistant with a dark sci-fi interface.",
+    cat: "AI products",
+    year: "2025",
+    status: "Done",
+    img: "/img/work/jarvis.jpg",
+    line: "A working voice assistant with a sci-fi face.",
+    body: "Talk to it and it talks back. Claude for the brain, ElevenLabs for the voice and the Web Speech API for listening, wired into a real-time dark sci-fi interface.",
     stack: ["React", "Vite", "Claude API", "ElevenLabs", "Web Speech API"],
-    proves: "Wiring multiple AI APIs into a real-time experience.",
+  },
+  {
+    id: "appeal",
+    name: "Appeal Copilot",
+    cat: "Startups",
+    year: "2026",
+    status: "In build",
+    img: "/img/work/appeal.jpg",
+    line: "Denied? Appeal it.",
+    body: "An AI copilot for US medical-billing claim denials, picked from Y Combinator's Requests for Startups and built just by me and Claude.",
+    stack: ["Claude", "Document AI", "Workflow"],
   },
   {
     id: "realflow",
     name: "RealFlow AI",
-    what: "WhatsApp automation for Pakistani real estate agencies, with a 150-day plan to $1,000 a month recurring.",
+    cat: "Automation",
+    year: "2025",
+    status: "Concept",
+    img: "/img/work/realflow.jpg",
+    line: "WhatsApp that answers your leads.",
+    body: "WhatsApp automation for Pakistani real estate agencies, with a 150-day plan to $1,000 a month recurring on a self-hosted n8n and WhatsApp Business API stack.",
     stack: ["n8n", "WhatsApp Business API"],
-    proves: "Automation, B2B service design, revenue planning.",
+  },
+  {
+    id: "motionad",
+    name: "Marine collagen ad",
+    cat: "Motion & video",
+    year: "2026",
+    status: "Concept",
+    img: "/img/work/motionad.jpg",
+    line: "15 seconds, vertical, original mascot.",
+    body: "A 15-second vertical ad concept for a marine collagen supplement, with an original 3D mascot and motion built to avoid the generic AI look.",
+    stack: ["Motion design", "3D", "9:16"],
   },
   {
     id: "postcraft",
     name: "PostCraft",
-    what: "AI copy for Pakistani SMEs across WhatsApp, Instagram, Facebook and Daraz listings — validated before building.",
+    cat: "Automation",
+    year: "2025",
+    status: "Concept",
+    img: "/img/work/postcraft.jpg",
+    line: "AI copy for Pakistani SMEs.",
+    body: "Generates WhatsApp, Instagram, Facebook and Daraz listing copy for small businesses. Validated with real sellers before building.",
     stack: ["AI content", "Validation-first"],
-    proves: "Marketing plus product, validate-first thinking.",
+  },
+  {
+    id: "kahwa",
+    name: "kahwa.",
+    cat: "AI products",
+    year: "2026",
+    status: "In build",
+    img: "/img/work/kahwa.jpg",
+    line: "A cafe finder that feels like a concierge.",
+    body: "Three or four taps capture your vibe, company and priority; then an AI concierge reveals one cafe in Lahore or Karachi, conversationally, instead of a list.",
+    stack: ["Web app", "AI concierge"],
   },
   {
     id: "coreops",
     name: "CoreOps",
-    what: "Modular SME software — bookkeeping, inventory, CRM, invoicing, HR — at 90–95% below traditional ERP cost, with a 7-page proposal.",
+    cat: "Startups",
+    year: "2026",
+    status: "Concept",
+    img: "/img/work/coreops.jpg",
+    line: "ERP for SMEs at 90–95% less.",
+    body: "Modular software (bookkeeping, inventory, CRM, invoicing, HR and reporting) for growing SMEs at a fraction of SAP or Oracle cost, with a full 7-page business proposal and industry scorecard.",
     stack: ["Strategy", "Pricing", "Market sizing"],
-    proves: "Strategy, pricing and market sizing.",
+  },
+  {
+    id: "breakdowns",
+    name: "Marketing Breakdowns",
+    cat: "Motion & video",
+    year: "2026",
+    status: "In build",
+    img: "/img/work/breakdowns.jpg",
+    line: "Myth-busting the psychology behind brands.",
+    body: "A faceless YouTube channel with Instagram and Facebook Reels, built from Claude motion graphics and a myth-buster format.",
+    stack: ["YouTube", "Motion graphics", "Scripting"],
+  },
+  {
+    id: "lyrics",
+    name: "Cinematic edits",
+    cat: "Motion & video",
+    year: "2026",
+    status: "Live",
+    img: "/img/work/lyrics.jpg",
+    line: "Shot solo, cut on the beat.",
+    body: "Music edits with on-screen lyric captions in English and Roman Urdu. I shoot everything solo on my phone and a DJI Osmo, then cut the story in order with clean cuts only.",
+    stack: ["Editing", "Captions", "DJI Osmo"],
+  },
+  {
+    id: "thesis",
+    name: "AI disclosure thesis",
+    cat: "Research",
+    year: "2026",
+    status: "Done",
+    img: "/img/work/thesis.jpg",
+    line: "“Made with AI”: still buying?",
+    body: "How AI disclosure in ads affects purchase intention among Pakistani Gen Z on Instagram vs TikTok, with perceived authenticity as mediator and AI literacy as moderator. Literature matrix, 2×2 vignette survey and SEM-ready design.",
+    stack: ["Research design", "Survey", "SEM"],
+  },
+  {
+    id: "toppops",
+    name: "Top Pops makeover",
+    cat: "Brand & content",
+    year: "2026",
+    status: "Done",
+    img: "/img/work/toppops.jpg",
+    line: "Repositioning a Pakistani corn snack.",
+    body: "A group brand makeover for Marketing Management: new positioning, identity direction and voice for Top Pops.",
+    stack: ["Positioning", "Brand identity"],
+  },
+  {
+    id: "faraar",
+    name: "Faraar",
+    cat: "Brand & content",
+    year: "2026",
+    status: "Done",
+    img: "/img/work/faraar.jpg",
+    line: "A kite-themed event brand.",
+    body: "Name, Instagram page and the “Kati Patang” logo in graffiti-sticker Urdu lettering for our class SME event, with a Basant theme.",
+    stack: ["Logo", "Instagram"],
+  },
+  {
+    id: "ukiyo",
+    name: "Ukiyo Pakistan",
+    cat: "Brand & content",
+    year: "2025",
+    status: "Done",
+    img: "/img/work/ukiyo.jpg",
+    line: "Streetwear, read by the numbers.",
+    body: "Content strategy and Instagram performance analysis for a Japanese-inspired streetwear brand: what the numbers say, then what to post next.",
+    stack: ["Content strategy", "Instagram analytics"],
+  },
+  {
+    id: "carteblanche",
+    name: "Carte Blanche",
+    cat: "Brand & content",
+    year: "2025",
+    status: "Done",
+    img: "/img/work/carteblanche.jpg",
+    line: "Social for a bespoke fashion house.",
+    body: "Social media manager for Carte Blanche By Nabeel Ahmed. Watching raw materials run out mid-production there is where RestockIQ and FulfillIQ started.",
+    stack: ["Social media", "Content"],
+  },
+  {
+    id: "cycling",
+    name: "LSE Cycling Club",
+    cat: "Community",
+    year: "2026",
+    status: "Live",
+    img: "/img/work/cycling.jpg",
+    line: "112 riders and counting.",
+    body: "Co-founded a cycling club at Lahore School of Economics for morning and evening group rides, with the first official rental ride run together with Cycle Streak.",
+    stack: ["Community", "Events"],
+  },
+  {
+    id: "rizq",
+    name: "Rizq LSE",
+    cat: "Community",
+    year: "2025",
+    status: "Done",
+    img: "/img/work/rizq.jpg",
+    line: "550K+ PKR raised.",
+    body: "Director of Fundraising at Rizq LSE from January to April 2025. Pitch, persuade, follow up: the same muscle now goes into positioning every product I ship.",
+    stack: ["Fundraising", "Leadership"],
   },
 ];
-
-export const servicesIntro = {
-  eyebrow: "Services",
-  heading: ["What I can", "build for you."],
-  note: "Every offer is backed by something already shipped.",
-  cta: "Tell me what you want built",
-};
-
-export const services = [
-  {
-    title: "Custom microSaaS builds",
-    body: "A working, deployed web app with auth, database and a polished UI — without hiring a full dev team.",
-    proof: ["fulfilliq", "restockiq"],
-  },
-  {
-    title: "AI-powered tools",
-    body: "Apps that read documents, generate plans or give recommendations using the Claude API.",
-    proof: ["studyforge", "nurtureai", "kahwa"],
-  },
-  {
-    title: "Business automations",
-    body: "WhatsApp, lead handling and workflow automation on n8n, so the busywork runs itself.",
-    proof: ["realflow"],
-  },
-];
-
-export const aboutIntro = {
-  eyebrow: "About",
-  heading: ["Marketing brain,", "builder's hands."],
-  pitch: [
-    "I'm Umer, a BBA Marketing student at Lahore School of Economics with minors in Data Analytics and Mathematics. Since mid-2025 I've been building with AI every day, and turned that into a habit of shipping.",
-    "I understand both sides of a product — why people buy it and how it gets built. That's the gap between marketing and engineering most teams struggle to fill.",
-  ],
-};
 
 export const stats = [
-  { value: String(visibleProducts.length), label: "Products shipped" },
-  { value: "4", label: "Experiments & side projects" },
-  { value: "550K+", label: "PKR raised for Rizq LSE" },
-  { value: "Daily", label: "Building with AI since mid-2025" },
+  { value: String(work.filter((w) => w.status === "Live" && w.url).length), unit: "", label: "Live products" },
+  { value: String(work.length), unit: "", label: "Projects in the index" },
+  { value: "550", unit: "K+", label: "PKR raised" },
 ];
-
-export const education = {
-  degree: "BBA, Lahore School of Economics",
-  detail: "Major in Marketing · Minors in Data Analytics and Mathematics · Expected May 2027",
-  coursework: [
-    { area: "Marketing", courses: "Industrial (B2B) Marketing, Consumer Behaviour, Advertising" },
-    { area: "Data & quant", courses: "Time Series Analysis, Research Methods, Data Analytics & Mathematics minors" },
-    { area: "Business & ops", courses: "Operations Management, Entrepreneurship & SME Management, Cost Accounting" },
-    { area: "Finance", courses: "Working Capital Management, Intro to Capital Markets, Banking" },
-  ],
-  thesis:
-    "How AI disclosure in social media ads (Instagram vs TikTok) affects perceived authenticity and purchase intention among Pakistani Gen Z, with AI literacy as a moderator.",
-  applied: [
-    "Toyota statistical quality analysis in Minitab",
-    "Pakistan auto industry time series forecast",
-    "Operations site study at Shahkam Industries",
-    "Five-year PSX performance report",
-  ],
-};
-
-export const process = {
-  intro:
-    "I build AI-first: I design the product and the logic, and Claude Code is my engineering partner. That's why I ship in days, not months.",
-  steps: [
-    { title: "Find the real problem", body: "Start from an operational pain I've seen or researched, not a feature list." },
-    { title: "Write the spec", body: "Data model, screens, core logic, design tokens and seed data before any code." },
-    { title: "Build with Claude Code", body: "Core flow working first, polish and animation last." },
-    { title: "Control the economics", body: "Rate limits, stateless designs or caps so a public demo doesn't burn API credits." },
-    { title: "Ship and share", body: "Deploy on Vercel, then document the build publicly on LinkedIn." },
-  ],
-};
-
-export const stack = [
-  { category: "Build", tools: ["Claude Code", "React", "Vite", "Tailwind CSS", "Lovable"] },
-  { category: "Backend & hosting", tools: ["Supabase", "Vercel"] },
-  { category: "AI", tools: ["Claude API", "Gemini", "ElevenLabs"] },
-  { category: "Automation", tools: ["n8n", "WhatsApp Business API", "Apify"] },
-  { category: "Creative", tools: ["Canva AI", "Higgsfield"] },
-  { category: "Analysis", tools: ["Excel", "Minitab", "Time series", "Statistics"] },
-];
-
-export const credentials = {
-  certifications: ["Anthropic — Claude 101", "Anthropic — Claude Code 101"],
-  learning: "Building AI literacy daily since mid-2025; accounting and finance courses on Coursera.",
-};
-
-export const contactIntro = {
-  eyebrow: "Let's Build",
-  heading: ["Tell me what you", "want built."],
-  body: "A microSaaS, an internal tool or an AI automation — send the problem and I'll reply with how I'd build it. WhatsApp is fastest.",
-  signoff: "Designed & built with Claude Code.",
-};

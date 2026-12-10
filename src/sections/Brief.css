@@ -1,0 +1,115 @@
+.brief {
+  height: 260vh;
+  background: var(--paper);
+}
+.brief .stick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brief__title {
+  position: relative;
+  z-index: 5;
+  margin-top: 21vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: clamp(44px, 5.4vw, 96px);
+  line-height: 0.95;
+}
+.brief__title span {
+  color: rgba(19, 19, 19, 0.3);
+}
+
+.brief__ring {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 0;
+  perspective: var(--persp, 900px);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.brief__origin {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform-style: preserve-3d;
+}
+.brief__origin .card {
+  border-radius: 5px;
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.5);
+}
+
+.brief__foot {
+  position: absolute;
+  bottom: 9vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(500px, 88vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+.brief__foot p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 400px;
+}
+
+.brief__prompt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 7px 7px 14px;
+  border-radius: 12px;
+  background: #1c1c1e;
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+.brief__mark .logo {
+  color: #fff;
+  font-size: 0;
+  gap: 0;
+}
+.brief__mark .logo svg {
+  color: #fff;
+}
+.brief__prompt input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 0;
+}
+.brief__prompt input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.brief__prompt button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease);
+}
+.brief__prompt button:hover {
+  transform: translateX(2px);
+}
+.brief__hint {
+  margin-top: -10px;
+  font-size: 9px;
+  color: var(--ink-3);
+}

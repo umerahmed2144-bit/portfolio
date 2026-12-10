@@ -1,0 +1,95 @@
+.pocket {
+  height: 280vh;
+}
+
+.pocket__title {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 38vh;
+  text-align: center;
+  font-size: clamp(40px, 4.6vw, 84px);
+  line-height: 1;
+}
+
+.pocket__rows {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-62%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pocket__row {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  will-change: transform;
+}
+.pocket__card {
+  width: clamp(150px, 12.5vw, 230px);
+  aspect-ratio: 16 / 10;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -20px rgba(0, 0, 30, 0.6);
+}
+.pocket__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pocket__phone {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 7vh;
+  width: clamp(200px, 19vh, 300px);
+  aspect-ratio: 9 / 19;
+  border-radius: 36px;
+  background: #0b0c10;
+  padding: 9px;
+  box-shadow: 0 0 0 2px #2a2d38, 0 60px 90px -30px rgba(0, 0, 30, 0.75);
+  will-change: transform;
+}
+.pocket__phone {
+  width: clamp(200px, 30vh, 300px);
+}
+.pocket__notch {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32%;
+  height: 20px;
+  border-radius: 20px;
+  background: #000;
+}
+.pocket__screen {
+  position: relative;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+}
+.pocket__screen img {
+  width: 100%;
+  will-change: transform;
+}
+
+.pocket__cap {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 6vh;
+  transform: translateX(-50%);
+  width: min(380px, 86vw);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}

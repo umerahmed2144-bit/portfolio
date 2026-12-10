@@ -19,6 +19,7 @@ export function useLenis({ enabled = true } = {}) {
     if (!enabled) return;
     const lenis = new Lenis({ smoothWheel: true });
     instance = lenis;
+    window.__lenis = lenis;
     let raf;
     const loop = (t) => {
       lenis.raf(t);
