@@ -106,6 +106,9 @@
 }
 
 @media (max-width: 760px) {
+  .speed { height: 240vh; }
+  .speed__stats dd { font-size: 12px; }
+  .speed__stats small { font-size: 0.5em; }
   .speed__shade {
     background: linear-gradient(180deg, rgba(10, 11, 16, 0.85) 0%, rgba(10, 11, 16, 0.5) 45%, rgba(10, 11, 16, 0) 60%);
   }

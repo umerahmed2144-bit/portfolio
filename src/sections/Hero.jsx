@@ -1,6 +1,6 @@
 import { useMemo, useRef } from "react";
 import { hero, work } from "../content";
-import { clamp, lerp, range, reducedMotion, smooth, useFrame } from "../hooks/ticker";
+import { clamp, lerp, range, reducedMotion, smooth, useFrame, useNarrow } from "../hooks/ticker";
 import "./Hero.css";
 
 // Ribbon shapes as cubic Bézier control points [x, y, z].
@@ -46,11 +46,13 @@ export default function Hero() {
   const flow = useRef(0);
   const lastP = useRef(0);
   const still = reducedMotion();
+  const narrow = useNarrow();
 
   const items = useMemo(() => {
     const extra = work.flatMap((w) => (w.gallery || []).map((g) => ({ id: `${w.id}-g-${g}`, img: g, name: w.name })));
-    return [...work, ...extra.slice(0, 1)];
-  }, []);
+    const all = [...work, ...extra.slice(0, 1)];
+    return narrow ? all.slice(0, 12) : all;
+  }, [narrow]);
 
   useFrame(root, (t, dt, p) => {
     const W = window.innerWidth;

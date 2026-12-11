@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { nav, person } from "../content";
+import { contact, nav, person } from "../content";
+import { getLenis, scrollToHash } from "../hooks/lenis";
 import { subscribe } from "../hooks/ticker";
 import "./Nav.css";
 
@@ -17,6 +18,30 @@ export function Logo() {
 export default function Nav() {
   const [theme, setTheme] = useState("light");
   const [active, setActive] = useState("");
+  const [menu, setMenu] = useState(false);
+  const menuBtn = useRef(null);
+
+  useEffect(() => {
+    if (!menu) return;
+    const lenis = getLenis();
+    lenis?.stop();
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && setMenu(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      lenis?.start();
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      menuBtn.current?.focus({ preventScroll: true });
+    };
+  }, [menu]);
+
+  const go = (e, href) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setMenu(false);
+    setTimeout(() => scrollToHash(href), 60);
+  };
   const state = useRef({ theme: "light", active: "" });
 
   useEffect(() => {
@@ -56,9 +81,48 @@ export default function Nav() {
           </a>
         ))}
       </nav>
-      <a href="#contact" className="nav__cta">
-        Start a project <span aria-hidden="true">↗</span>
-      </a>
+      <div className="nav__right">
+        <a href="#contact" className="nav__cta">
+          <span className="nav__cta-long">Start a project</span>
+          <span className="nav__cta-short">Hire me</span> <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          type="button"
+          ref={menuBtn}
+          className="nav__burger"
+          aria-expanded={menu}
+          aria-controls="phone-menu"
+          aria-label="Open menu"
+          onClick={() => setMenu(true)}
+        >
+          <span />
+          <span />
+        </button>
+      </div>
+
+      <div id="phone-menu" className={`menu ${menu ? "is-open" : ""}`} aria-hidden={!menu} inert={!menu}>
+        <div className="menu__top">
+          <Logo />
+          <button type="button" className="menu__close" aria-label="Close menu" onClick={() => setMenu(false)}>
+            ×
+          </button>
+        </div>
+        <nav className="menu__links" aria-label="Sections">
+          {nav.map((n, i) => (
+            <a key={n.href} href={n.href} onClick={(e) => go(e, n.href)} style={{ "--i": i }} className="serif">
+              <span className="mono">0{i + 1}</span>
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <div className="menu__quick">
+          <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp ↗</a>
+          <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href={`mailto:${contact.email}`}>Email ↗</a>
+          <a href={contact.cv} target="_blank" rel="noreferrer">CV ↓</a>
+        </div>
+        <p className="menu__foot mono">{person.city}</p>
+      </div>
     </header>
   );
 }

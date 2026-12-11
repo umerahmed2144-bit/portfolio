@@ -34,10 +34,16 @@ export default function Pile({ onOpen }) {
     return pile.words.map((w) => (w.hl ? k++ : -1));
   }, []);
 
+  const catsRef = useRef(null);
   const setCat = (c) => {
     if (c === activeRef.current) return;
     activeRef.current = c;
     setActive(c);
+    const list = catsRef.current;
+    const btn = list?.querySelectorAll("button")[cats.indexOf(c)];
+    if (list && btn && list.scrollWidth > list.clientWidth) {
+      list.scrollTo({ left: btn.offsetLeft - list.clientWidth / 2 + btn.offsetWidth / 2, behavior: "smooth" });
+    }
   };
 
   useFrame(root, (t, dt, p) => {
@@ -165,6 +171,7 @@ export default function Pile({ onOpen }) {
         </div>
 
         <ul
+          ref={catsRef}
           className="pile__cats mono"
           onMouseLeave={() => (hover.current = null)}
           aria-label="Filter projects by category"

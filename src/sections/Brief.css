@@ -113,3 +113,14 @@
   font-size: 9px;
   color: var(--ink-3);
 }
+
+@media (max-width: 760px) {
+  .brief { height: 200vh; }
+  .brief__title { margin-top: 16vh; font-size: 42px; }
+  .brief__foot { bottom: calc(5vh + env(safe-area-inset-bottom)); }
+  .brief__foot p { font-size: 14px; }
+  .brief__prompt { padding: 6px 6px 6px 14px; }
+  .brief__prompt input { font-size: 16px; min-height: 44px; }
+  .brief__prompt button { width: 44px; height: 44px; border-radius: 10px; }
+  .brief__hint { font-size: 12px; }
+}

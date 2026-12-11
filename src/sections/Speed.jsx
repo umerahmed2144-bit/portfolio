@@ -1,10 +1,8 @@
 import { useMemo, useRef } from "react";
 import { speed, stats, work } from "../content";
-import { range, reducedMotion, useFrame } from "../hooks/ticker";
+import { range, reducedMotion, useFrame, useNarrow } from "../hooks/ticker";
 import "./Speed.css";
 
-const PER_RING = 7;
-const RINGS = 7;
 
 export default function Speed() {
   const root = useRef(null);
@@ -14,11 +12,14 @@ export default function Speed() {
   const travel = useRef(0);
   const spin = useRef(0);
   const still = reducedMotion();
+  const narrow = useNarrow();
+  const PER_RING = narrow ? 5 : 7;
+  const RINGS = narrow ? 5 : 7;
 
   const items = useMemo(() => {
     const pool = [...work, ...work.flatMap((w) => (w.gallery || []).map((g) => ({ ...w, id: `${w.id}${g}`, img: g })))];
     return Array.from({ length: PER_RING * RINGS }, (_, k) => pool[(k * 5) % pool.length]);
-  }, []);
+  }, [PER_RING, RINGS]);
 
   useFrame(root, (t, dt, p) => {
     const W = window.innerWidth;

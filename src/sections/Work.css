@@ -121,7 +121,25 @@
 }
 @media (max-width: 680px) {
   .work {
-    padding-top: 28vh;
+    padding-top: 24vh;
+  }
+  .tile__cap {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .tile__cap .mono {
+    font-size: 12px;
+  }
+  .tile__play {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .work__more {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 13px;
   }
   .work__grid {
     grid-template-columns: repeat(2, 1fr);
@@ -130,5 +148,12 @@
   .work__head {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .work__grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
   }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { brief, contact, work } from "../content";
-import { range, reducedMotion, useFrame } from "../hooks/ticker";
+import { range, reducedMotion, useFrame, useNarrow } from "../hooks/ticker";
 import { Logo } from "../components/Nav";
 import "./Brief.css";
 
@@ -33,7 +33,8 @@ export default function Brief() {
   const rot = useRef(0);
   const still = reducedMotion();
 
-  const ring = useMemo(() => [...work, ...work], []);
+  const narrow = useNarrow();
+  const ring = useMemo(() => (narrow ? work : [...work, ...work]), [narrow]);
 
   useFrame(root, (t, dt, p) => {
     const W = window.innerWidth;

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // One requestAnimationFrame loop shared by every animated section.
 const subs = new Set();
@@ -51,4 +51,18 @@ export function useFrame(ref, fn) {
       fnRef.current(t, dt, pinProgress(el), r);
     });
   }, [ref]);
+}
+
+// True on phone-width screens; re-renders when crossing the breakpoint.
+export const NARROW = "(max-width: 760px)";
+export function useNarrow() {
+  const get = () => typeof window !== "undefined" && window.matchMedia(NARROW).matches;
+  const [narrow, setNarrow] = useState(get);
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW);
+    const on = () => setNarrow(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return narrow;
 }

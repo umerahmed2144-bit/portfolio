@@ -107,3 +107,123 @@
 .contact__foot a:hover {
   color: #fff;
 }
+
+.contact__form em {
+  font-style: normal;
+  font-size: 12px;
+  color: #ffe1e1;
+}
+.contact__form .has-error input,
+.contact__form .has-error textarea {
+  box-shadow: 0 0 0 1.5px #ffb4b4 inset;
+}
+.contact__form input::placeholder,
+.contact__form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.contact__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.contact__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.contact__row .contact__send {
+  margin-top: 0;
+}
+.contact__send:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.contact__or {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.contact__wa {
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact__err {
+  font-size: 13px;
+  color: #ffe1e1;
+}
+.contact__done {
+  margin-top: 34px;
+  width: min(380px, 100%);
+  padding: 28px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: done-in 0.6s var(--ease);
+}
+@keyframes done-in {
+  from { transform: translateY(16px); opacity: 0; }
+}
+.contact__tick {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--blue);
+  font-size: 22px;
+}
+.contact__done p {
+  font-size: 15px;
+}
+.contact__again {
+  font-size: 13px;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .contact {
+    padding-top: 16vh;
+  }
+  .contact__intro {
+    font-size: 15px;
+  }
+  .contact__form .mono {
+    font-size: 12px;
+  }
+  .contact__form input,
+  .contact__form textarea {
+    font-size: 16px;
+    min-height: 48px;
+  }
+  .contact__row {
+    flex-wrap: wrap;
+  }
+  .contact__send {
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 14px;
+  }
+  .contact__links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+  }
+  .contact__foot {
+    font-size: 12px;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+}

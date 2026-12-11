@@ -95,3 +95,10 @@
   70% { transform: translateY(6px); opacity: 0; }
   100% { opacity: 0; }
 }
+
+@media (max-width: 760px) {
+  .hero { height: 250vh; }
+  .hero__title { font-size: clamp(46px, 13.5vw, 72px); }
+  .hero__sub { font-size: 13px; margin: 16px 0 34vh; }
+  .hero__cue .mono { font-size: 12px; }
+}

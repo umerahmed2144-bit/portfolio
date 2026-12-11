@@ -24,6 +24,16 @@ Projects with a `url` get a "Visit live" button; projects with a `video`
 play it in the modal.
 
 `status` drives the label in the modal: Live · Open · In build · Concept · Done.
+Each project is a short case study (`problem`, `did`, `result`). Order in the
+array is order on the site; the first five are marked `featured`.
+
+Every project has a shareable link: `https://umer-ahmed.vercel.app/#project/<id>`.
+
+## Contact form
+
+The form posts to FormSubmit (`contact.formEndpoint`), which forwards each brief
+to Gmail. The first submission sends an "Activate form" email to that inbox:
+click it once and every later message arrives normally.
 
 ## Structure
 
